@@ -11,12 +11,18 @@ from validar_datos import PREFIJO, RUTA_JS, cargar_datos, validar_datos
 API_KEY = os.environ.get('GOOGLE_API_KEY', '').strip()
 
 URL_OPENROUTER = 'https://openrouter.ai/api/v1/models'
+URL_OPENCODE = 'https://opencode.ai/inference/v1/models'
 URL_GOOGLE = 'https://generativelanguage.googleapis.com/v1beta/models'
 
 # Si el catálogo gratuito de OpenRouter cae más de este porcentaje de golpe,
 # se considera una anomalía y no se borran modelos.
 UMBRAL_CAIDA_OPENROUTER = 0.40
 MINIMO_MODELOS_OPENROUTER = 3
+
+# Los modelos gratuitos de OpenCode son temporales: se permite una caída mayor
+# antes de considerar la respuesta anómala.
+UMBRAL_CAIDA_OPENCODE = 0.50
+MINIMO_MODELOS_OPENCODE = 3
 MAX_HISTORIAL = 30
 
 # Modelos que OpenRouter lista con precio 0 pero cobran por otro concepto.
@@ -43,6 +49,27 @@ NOTA_NUEVO_OPENROUTER = (
     'Añadido automáticamente. Límite gratuito de OpenRouter: 20 peticiones/minuto '
     'y 50/día (1.000/día con $10 o más en créditos).'
 )
+
+MAPA_MODALIDADES_OPENCODE = {
+    'text': 'texto',
+    'image': 'imagen',
+    'audio': 'audio',
+    'video': 'video',
+    'application/pdf': 'pdf',
+    'pdf': 'pdf',
+}
+
+DESCRIPCION_NUEVO_OPENCODE = (
+    'Modelo gratuito de {nombre} disponible en OpenCode Console. '
+    'Consulta su documentación para ver capacidades y límites.'
+)
+
+NOTA_NUEVO_OPENCODE = (
+    'Gratuito por tiempo limitado. Solo se puede usar desde OpenCode '
+    '(sesión sin cuenta o cuenta de Console).'
+)
+
+LIMITE_EXTRA_OPENCODE = 'Sin límite numérico publicado · solo desde OpenCode.'
 
 
 def cargar():
@@ -232,6 +259,135 @@ def actualizar_openrouter(datos, hoy=None):
     return datos, True, detalle
 
 
+def modalidades_opencode(modelo_api):
+    """Convierte los tipos MIME de OpenCode a las modalidades del directorio."""
+    entradas = (modelo_api.get('modalities') or {}).get('input') or []
+    resultado = []
+    for mime in entradas:
+        modalidad = MAPA_MODALIDADES_OPENCODE.get(mime)
+        if modalidad is None:
+            modalidad = MAPA_MODALIDADES_OPENCODE.get(str(mime).split('/')[0])
+        if modalidad and modalidad not in resultado:
+            resultado.append(modalidad)
+    return resultado or ['texto']
+
+
+def es_gratuito_opencode(modelo_api):
+    """Un modelo de chat es gratuito si su entrada y salida cuestan 0."""
+    if modelo_api.get('type') != 'chat':
+        return False
+    coste = (modelo_api.get('cost') or {}).get('text') or {}
+    entrada = (coste.get('input') or {}).get('price')
+    salida = (coste.get('output') or {}).get('price')
+    return precio_cero(entrada) and precio_cero(salida)
+
+
+def actualizar_opencode(datos, hoy=None):
+    """Consulta el catálogo de OpenCode y sincroniza los modelos de chat gratis.
+
+    Devuelve (datos, exito, detalle).
+    """
+    hoy = hoy or _hoy()
+
+    try:
+        peticion = urllib.request.Request(
+            URL_OPENCODE,
+            headers={'User-Agent': 'directorio-apis-ia/2.0'},
+        )
+        with urllib.request.urlopen(peticion, timeout=30) as respuesta:
+            catalogo = json.loads(respuesta.read().decode('utf-8'))
+    except Exception as error:
+        return datos, False, f'OpenCode: error al consultar el catálogo ({resumen_error(error)}); datos conservados.'
+
+    gratuitos = [modelo for modelo in catalogo.get('data', []) if es_gratuito_opencode(modelo)]
+
+    if len(gratuitos) < MINIMO_MODELOS_OPENCODE:
+        return (
+            datos,
+            False,
+            f'OpenCode: el catálogo solo devolvió {len(gratuitos)} modelos gratuitos; '
+            'datos conservados.',
+        )
+
+    proveedor = buscar_proveedor(datos, 'opencode')
+    if not proveedor:
+        return datos, False, 'OpenCode: no se encontró el proveedor en los datos; datos conservados.'
+
+    previos = proveedor.get('modelos', [])
+    if previos and len(gratuitos) < len(previos) * (1 - UMBRAL_CAIDA_OPENCODE):
+        caida = round((1 - len(gratuitos) / len(previos)) * 100)
+        return (
+            datos,
+            False,
+            f'OpenCode: el catálogo pasó de {len(previos)} a {len(gratuitos)} modelos gratuitos '
+            f'({caida}% de caída); se conservan los datos para evitar borrados accidentales.',
+        )
+
+    existentes = {m.get('nombre'): m for m in previos}
+    vistos = set()
+    agregados = 0
+    actualizados = 0
+
+    for modelo_api in gratuitos:
+        modelo_id = modelo_api.get('id')
+        if not modelo_id:
+            continue
+        vistos.add(modelo_id)
+
+        contexto = (modelo_api.get('limit') or {}).get('context') or 128000
+        modalidades = modalidades_opencode(modelo_api)
+
+        if modelo_id in existentes:
+            modelo = existentes[modelo_id]
+            cambios = False
+
+            if modelo.get('contexto_tokens') != contexto:
+                modelo['contexto_tokens'] = contexto
+                cambios = True
+
+            if modelo.get('modalidades') != modalidades:
+                modelo['modalidades'] = modalidades
+                cambios = True
+
+            if cambios:
+                actualizados += 1
+            continue
+
+        nombre = modelo_api.get('name') or modelo_id
+        proveedor.setdefault('modelos', []).append({
+            'nombre': modelo_id,
+            'nombre_display': nombre,
+            'descripcion': DESCRIPCION_NUEVO_OPENCODE.format(nombre=nombre),
+            'tipo_acceso': 'gratis',
+            'limite_peticiones_minuto': None,
+            'limite_tokens_minuto': None,
+            'limite_peticiones_dia': None,
+            'limite_tokens_dia': None,
+            'contexto_tokens': contexto,
+            'modalidades': modalidades,
+            'documentacion': proveedor.get('documentacion'),
+            'notas': NOTA_NUEVO_OPENCODE,
+            'limite_extra': LIMITE_EXTRA_OPENCODE,
+            'licencia': 'Pesos abiertos' if modelo_api.get('open_weights') else 'Propietaria',
+            'parametros': None,
+            'origen': 'automatico',
+        })
+        agregados += 1
+
+    retirados = [m for m in proveedor.get('modelos', []) if m.get('nombre') not in vistos]
+    if retirados:
+        proveedor['modelos'] = [m for m in proveedor.get('modelos', []) if m.get('nombre') in vistos]
+
+    proveedor['verificado'] = hoy
+    proveedor['actualizacion'] = 'automatica'
+
+    detalle = (
+        f'OpenCode: {len(gratuitos)} modelos gratuitos verificados'
+        f' ({agregados} añadidos, {len(retirados)} retirados, {actualizados} actualizados).'
+    )
+    return datos, True, detalle
+
+
 def actualizar_google(datos, hoy=None):
     """Actualiza metadatos de los modelos de Google ya curados.
 
@@ -335,6 +491,13 @@ def main(argv=None):
     datos, exito_openrouter, detalle_openrouter = actualizar_openrouter(datos, hoy=hoy)
     detalles.append(detalle_openrouter)
     if exito_openrouter:
+        exitos += 1
+    else:
+        fallos += 1
+
+    datos, exito_opencode, detalle_opencode = actualizar_opencode(datos, hoy=hoy)
+    detalles.append(detalle_opencode)
+    if exito_opencode:
         exitos += 1
     else:
         fallos += 1

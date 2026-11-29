@@ -10,6 +10,7 @@ Aplicación web estática que muestra modelos de IA con **API gratuita** o **pes
 | --- | --- | --- |
 | Google AI Studio (Gemini) | Nivel gratuito con límites | Metadatos vía API si existe `GOOGLE_API_KEY` |
 | OpenRouter | Modelos `:free` con límite diario | Automática desde su catálogo público |
+| OpenCode Console | Modelos gratuitos solo desde OpenCode | Automática desde su catálogo público |
 | Groq | Nivel gratuito con límites | Datos curados (revisión manual) |
 | Mistral AI | Moderación gratis vía API; resto autoalojable | Datos curados (revisión manual) |
 | Cerebras | Free Trial con límites por modelo | Datos curados (revisión manual) |
@@ -17,7 +18,7 @@ Aplicación web estática que muestra modelos de IA con **API gratuita** o **pes
 | Cohere | Claves trial gratuitas con cuota mensual | Datos curados (revisión manual) |
 | Kilo Gateway | Modelos gratuitos con coste 0 | Datos curados (revisión manual) |
 
-Actualmente el directorio reúne **8 proveedores y más de 60 modelos**.
+Actualmente el directorio reúne **9 proveedores y más de 70 modelos**.
 
 ## Funciones de la página
 
@@ -131,6 +132,7 @@ El workflow `.github/workflows/actualizar.yml` se ejecuta todos los días a las 
 Antes de actualizar, el workflow valida los datos y ejecuta las pruebas. Después vuelve a validar, y solo entonces confirma y publica los cambios.
 
 - **OpenRouter** se consulta siempre y se sincroniza automáticamente: añade modelos `:free` nuevos, actualiza contexto y modalidades, y retira los que dejaron de ser gratuitos.
+- **OpenCode Console** se consulta siempre y sincroniza los modelos de chat con coste 0. Los gratuitos por tiempo limitado se retiran cuando desaparecen del catálogo. Solo se pueden usar desde OpenCode; otros clientes necesitan modelos de pago u OpenCode Go.
 - **Google** actualiza nombres y contexto si existe el secreto `GOOGLE_API_KEY`. Los modelos nuevos no se añaden solos porque hay que comprobar si son gratuitos.
 - **Groq, Mistral, Cerebras, Cloudflare, Cohere y Kilo Gateway** se mantienen curados manualmente porque sus límites no se exponen por API o requieren revisión.
 
@@ -138,7 +140,8 @@ Antes de actualizar, el workflow valida los datos y ejecuta las pruebas. Despué
 
 - Valida los datos antes de escribir y guarda con escritura atómica: nunca deja un archivo a medias.
 - Si el catálogo gratuito de OpenRouter cae más de un 40 % de golpe, conserva los datos para evitar borrados accidentales.
-- Si OpenRouter devuelve menos de 3 modelos gratuitos, considera la respuesta anómala y no modifica nada.
+- Si el catálogo gratuito de OpenCode cae más de un 50 % de golpe, también conserva los datos.
+- Si OpenRouter u OpenCode devuelven menos de 3 modelos gratuitos, considera la respuesta anómala y no modifica nada.
 - Mantiene un historial de las últimas 30 ejecuciones con cambios y la fecha del último intento.
 - Si una fuente falla, conserva los datos y la fecha de la última actualización correcta.
 

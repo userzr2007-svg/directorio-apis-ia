@@ -190,6 +190,93 @@ class PruebasOpenRouter(unittest.TestCase):
         self.assertEqual(len(resultado['proveedores'][0]['modelos']), 1)
 
 
+class PruebasOpenCode(unittest.TestCase):
+    def _catalogo(self, modelos, tipo='chat', precio=0):
+        return {
+            'data': [
+                {
+                    'id': modelo_id,
+                    'name': modelo_id.replace('-', ' ').title(),
+                    'type': tipo,
+                    'limit': {'context': 128000},
+                    'modalities': {'input': ['text', 'image/png']},
+                    'open_weights': True,
+                    'cost': {
+                        'text': {
+                            'input': {'price': precio},
+                            'output': {'price': precio},
+                        }
+                    },
+                }
+                for modelo_id in modelos
+            ]
+        }
+
+    def _datos(self, modelos):
+        return {
+            'version': 2,
+            'ultima_actualizacion': '2026-11-18T00:00:00Z',
+            'ultimo_intento': '2026-11-18T00:00:00Z',
+            'estado': 'parcial',
+            'detalle_estado': 'Datos de prueba.',
+            'historial': [],
+            'proveedores': [
+                proveedor(
+                    'opencode',
+                    'OpenCode Console',
+                    modelos,
+                    actualizacion='automatica',
+                    documentacion='https://opencode.ai/docs/console/models',
+                )
+            ],
+        }
+
+    def test_agrega_modelos_gratuitos(self):
+        datos = self._datos([modelo('modelo-1')])
+        with patch.object(actualizar.urllib.request, 'urlopen', return_value=RespuestaFalsa(self._catalogo(['modelo-1', 'modelo-2', 'modelo-3']))):
+            resultado, exito, detalle = actualizar.actualizar_opencode(datos, hoy='2026-11-29')
+
+        self.assertTrue(exito)
+        self.assertIn('2 añadidos', detalle)
+        modelos = resultado['proveedores'][0]['modelos']
+        self.assertEqual(len(modelos), 3)
+        self.assertEqual(modelos[1]['modalidades'], ['texto', 'imagen'])
+        self.assertEqual(modelos[1]['limite_extra'], 'Sin límite numérico publicado · solo desde OpenCode.')
+
+    def test_ignora_modelos_de_pago_y_decisiones(self):
+        catalogo = self._catalogo(['gratis-1', 'gratis-2', 'gratis-3', 'pago-1', 'decision-1'])
+        catalogo['data'][3]['cost']['text']['input']['price'] = 0.5
+        catalogo['data'][4]['type'] = 'decision'
+        datos = self._datos([modelo('gratis-1'), modelo('gratis-2'), modelo('gratis-3')])
+        with patch.object(actualizar.urllib.request, 'urlopen', return_value=RespuestaFalsa(catalogo)):
+            resultado, exito, detalle = actualizar.actualizar_opencode(datos, hoy='2026-11-29')
+
+        self.assertTrue(exito)
+        self.assertIn('3 modelos gratuitos', detalle)
+        self.assertEqual(
+            [m['nombre'] for m in resultado['proveedores'][0]['modelos']],
+            ['gratis-1', 'gratis-2', 'gratis-3'],
+        )
+
+    def test_protege_una_caida_anomala(self):
+        datos = self._datos([modelo(f'modelo-{indice}') for indice in range(10)])
+        with patch.object(actualizar.urllib.request, 'urlopen', return_value=RespuestaFalsa(self._catalogo(['modelo-0', 'modelo-1', 'modelo-2', 'modelo-3']))):
+            resultado, exito, detalle = actualizar.actualizar_opencode(datos, hoy='2026-11-29')
+
+        self.assertFalse(exito)
+        self.assertIn('se conservan los datos', detalle)
+        self.assertEqual(len(resultado['proveedores'][0]['modelos']), 10)
+
+    def test_falla_si_el_catalogo_es_muy_pequeno(self):
+        datos = self._datos([modelo('modelo-1')])
+        with patch.object(actualizar.urllib.request, 'urlopen', return_value=RespuestaFalsa(self._catalogo(['modelo-1', 'modelo-2']))):
+            resultado, exito, detalle = actualizar.actualizar_opencode(datos, hoy='2026-11-29')
+
+        self.assertFalse(exito)
+        self.assertIn('solo devolvió 2', detalle)
+        self.assertEqual(len(resultado['proveedores'][0]['modelos']), 1)
+
+
 class PruebasGoogle(unittest.TestCase):
     def test_sin_api_key_se_omite(self):
         with patch.object(actualizar, 'API_KEY', ''):
@@ -247,9 +334,10 @@ class PruebasMain(unittest.TestCase):
         datos = datos_base()
         with patch.object(actualizar, 'cargar', return_value=copy.deepcopy(datos)):
             with patch.object(actualizar, 'actualizar_openrouter', return_value=(datos, True, 'OpenRouter: ok.')):
-                with patch.object(actualizar, 'actualizar_google', return_value=(datos, 'omitido', 'Google: sin API key.')):
-                    with patch.object(actualizar, 'guardar') as guardar:
-                        codigo = actualizar.main(['--dry-run'])
+                with patch.object(actualizar, 'actualizar_opencode', return_value=(datos, True, 'OpenCode: ok.')):
+                    with patch.object(actualizar, 'actualizar_google', return_value=(datos, 'omitido', 'Google: sin API key.')):
+                        with patch.object(actualizar, 'guardar') as guardar:
+                            codigo = actualizar.main(['--dry-run'])
 
         self.assertEqual(codigo, 0)
         guardar.assert_not_called()

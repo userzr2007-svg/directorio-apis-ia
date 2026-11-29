@@ -1,8 +1,8 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2026-11-28T06:50:07Z",
-  "ultimo_intento": "2026-11-28T06:50:07Z",
+  "ultima_actualizacion": "2026-11-29T05:30:30Z",
+  "ultimo_intento": "2026-11-29T05:30:30Z",
   "estado": "parcial",
-  "detalle_estado": "OpenRouter: 11 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
+  "detalle_estado": "OpenRouter: 11 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
     {
       "id": "google",
@@ -458,7 +458,7 @@ window.DIRECTORIO_DATOS = {
           "parametros": null
         }
       ],
-      "verificado": "2026-11-28",
+      "verificado": "2026-11-29",
       "actualizacion": "automatica"
     },
     {
@@ -1272,10 +1272,227 @@ window.DIRECTORIO_DATOS = {
           "parametros": null
         }
       ]
+    },
+    {
+      "id": "opencode",
+      "nombre": "OpenCode Console",
+      "sitio_web": "https://opencode.ai/",
+      "documentacion": "https://opencode.ai/docs/console/models",
+      "notas": "API compatible con OpenAI en https://opencode.ai/inference/openai/v1. Los modelos gratuitos solo se pueden usar desde OpenCode (sesión sin cuenta o cuenta de Console); otros clientes requieren modelos de pago u OpenCode Go. No hay un límite numérico publicado y muchos son gratuitos por tiempo limitado. Jev 1.13 Free (decisiones) también es gratuito, pero usa el endpoint System One y no es un modelo de chat.",
+      "verificado": "2026-11-29",
+      "actualizacion": "automatica",
+      "modelos": [
+        {
+          "nombre": "big-pickle",
+          "nombre_display": "Big Pickle",
+          "descripcion": "Modelo de razonamiento para análisis pausado, resolución de problemas en varios pasos y uso de herramientas. Es un modelo stealth gratuito durante tiempo limitado.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 200000,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Modelo stealth: los datos recopilados durante su periodo gratuito pueden usarse para mejorar el modelo.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Propietaria",
+          "parametros": null
+        },
+        {
+          "nombre": "mimo-v2.6-flash-free",
+          "nombre_display": "MiMo-V2.6-Flash Free",
+          "descripcion": "Modelo multimodal de MiMo para agentes de programación y automatización con contexto largo; acepta texto, imágenes, audio y vídeo.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 200000,
+          "modalidades": [
+            "texto",
+            "imagen",
+            "audio",
+            "video"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Gratuito por tiempo limitado mientras el equipo recopila comentarios. Pesos abiertos.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Pesos abiertos",
+          "parametros": null
+        },
+        {
+          "nombre": "deepseek-v4.1-flash-free",
+          "nombre_display": "DeepSeek V4.1 Flash Free",
+          "descripcion": "Actualización del 17 de octubre de DeepSeek V4.1 Flash, con mejoras en razonamiento, código, tareas agénticas y comprensión visual.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 200000,
+          "modalidades": [
+            "texto",
+            "imagen"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Gratuito por tiempo limitado. El proveedor aplica retención cero y no usa tus datos para entrenar.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Pesos abiertos",
+          "parametros": null
+        },
+        {
+          "nombre": "iceman-free",
+          "nombre_display": "Iceman Free",
+          "descripcion": "Modelo stealth de razonamiento con contexto de 262K tokens, gratuito durante tiempo limitado.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 262144,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Modelo stealth: los datos se conservan y se usan para mejorar el modelo.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Propietaria",
+          "parametros": null
+        },
+        {
+          "nombre": "beam-free",
+          "nombre_display": "Beam Free",
+          "descripcion": "Modelo de razonamiento de mezcla de expertos con 23B parámetros activos, orientado a código y flujos agénticos; contexto de 1M tokens.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 1048576,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Gratuito por tiempo limitado; retención de 30 días por seguridad y sin entrenamiento. No disponible en varios países.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Pesos abiertos",
+          "parametros": null
+        },
+        {
+          "nombre": "flint-40b-free",
+          "nombre_display": "Flint 40B Free",
+          "descripcion": "Modelo abierto de mezcla de expertos con unos 2,5B parámetros activos de 40B, pensado para agentes de código y ejecución local.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 262144,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Gratuito por tiempo limitado; los datos pueden usarse para mejorar el modelo y se conservan 30 días.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Pesos abiertos",
+          "parametros": null
+        },
+        {
+          "nombre": "nemotron-3.5-super-vl-free",
+          "nombre_display": "Nemotron 3.5 Super VL Free",
+          "descripcion": "Modelo multimodal de NVIDIA para razonamiento con texto, imágenes y vídeo, y para uso de herramientas; contexto de 1M tokens.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 1048576,
+          "modalidades": [
+            "texto",
+            "imagen"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Uso de prueba: no envíes datos personales o confidenciales. NVIDIA registra la sesión por seguridad y para mejorar sus productos.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "NVIDIA Open Model License",
+          "parametros": null
+        },
+        {
+          "nombre": "nemotron-3.5-lightning-free",
+          "nombre_display": "Nemotron 3.5 Lightning Free",
+          "descripcion": "Modelo abierto de mezcla de expertos de NVIDIA con 3B parámetros activos de 30B, para cargas agénticas de alto rendimiento.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 262144,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Uso de prueba: no envíes datos personales o confidenciales. NVIDIA registra la sesión por seguridad y para mejorar sus productos.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "NVIDIA Open Model License",
+          "parametros": null
+        },
+        {
+          "nombre": "hy4-flash-free",
+          "nombre_display": "Hy4 flash Free",
+          "descripcion": "Modelo de Tencent para tareas cotidianas de agentes y productividad, con comprensión de imágenes y contexto de 1M tokens.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 1048576,
+          "modalidades": [
+            "texto",
+            "imagen"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Gratuito por tiempo limitado; el proveedor aplica retención cero y no usa tus datos para entrenar.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Pesos abiertos",
+          "parametros": null
+        },
+        {
+          "nombre": "seaglass-alpha-free",
+          "nombre_display": "Seaglass Alpha Free",
+          "descripcion": "Modelo stealth de razonamiento con contexto de 1M tokens, gratuito durante tiempo limitado.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 1048576,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Modelo stealth: los datos se conservan y se usan para mejorar el modelo.",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Propietaria",
+          "parametros": null
+        }
+      ]
     }
   ],
   "version": 2,
   "historial": [
+    {
+      "fecha": "2026-11-29T05:30:30Z",
+      "estado": "parcial",
+      "detalle": "OpenRouter: 11 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
+    },
+    {
+      "fecha": "2026-11-29T00:00:00Z",
+      "estado": "parcial",
+      "detalle": "OpenCode Console añadido con 10 modelos de chat gratuitos verificados el 2026-11-29."
+    },
     {
       "fecha": "2026-11-28T06:50:07Z",
       "estado": "parcial",
