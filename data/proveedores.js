@@ -1,6 +1,6 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2026-11-29T05:30:30Z",
-  "ultimo_intento": "2026-11-29T05:30:30Z",
+  "ultima_actualizacion": "2026-11-29T06:45:02Z",
+  "ultimo_intento": "2026-11-29T06:45:02Z",
   "estado": "parcial",
   "detalle_estado": "OpenRouter: 11 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
