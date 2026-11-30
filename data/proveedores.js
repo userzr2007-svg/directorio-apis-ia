@@ -1,6 +1,6 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2026-11-29T06:45:02Z",
-  "ultimo_intento": "2026-11-29T06:45:02Z",
+  "ultima_actualizacion": "2026-11-30T07:03:21Z",
+  "ultimo_intento": "2026-11-30T07:03:21Z",
   "estado": "parcial",
   "detalle_estado": "OpenRouter: 11 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
@@ -458,7 +458,7 @@ window.DIRECTORIO_DATOS = {
           "parametros": null
         }
       ],
-      "verificado": "2026-11-29",
+      "verificado": "2026-11-30",
       "actualizacion": "automatica"
     },
     {
@@ -1279,7 +1279,7 @@ window.DIRECTORIO_DATOS = {
       "sitio_web": "https://opencode.ai/",
       "documentacion": "https://opencode.ai/docs/console/models",
       "notas": "API compatible con OpenAI en https://opencode.ai/inference/openai/v1. Los modelos gratuitos solo se pueden usar desde OpenCode (sesión sin cuenta o cuenta de Console); otros clientes requieren modelos de pago u OpenCode Go. No hay un límite numérico publicado y muchos son gratuitos por tiempo limitado. Jev 1.13 Free (decisiones) también es gratuito, pero usa el endpoint System One y no es un modelo de chat.",
-      "verificado": "2026-11-29",
+      "verificado": "2026-11-30",
       "actualizacion": "automatica",
       "modelos": [
         {
@@ -1483,6 +1483,11 @@ window.DIRECTORIO_DATOS = {
   ],
   "version": 2,
   "historial": [
+    {
+      "fecha": "2026-11-30T07:03:21Z",
+      "estado": "parcial",
+      "detalle": "OpenRouter: 11 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
+    },
     {
       "fecha": "2026-11-29T05:30:30Z",
       "estado": "parcial",
