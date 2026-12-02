@@ -1,8 +1,8 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2026-12-01T07:59:08Z",
-  "ultimo_intento": "2026-12-01T07:59:08Z",
+  "ultima_actualizacion": "2026-12-02T07:57:41Z",
+  "ultimo_intento": "2026-12-02T07:57:41Z",
   "estado": "parcial",
-  "detalle_estado": "OpenRouter: 11 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
+  "detalle_estado": "OpenRouter: 11 modelos gratuitos verificados (1 añadidos, 1 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
     {
       "id": "google",
@@ -285,25 +285,6 @@ window.DIRECTORIO_DATOS = {
           "parametros": "1,7B"
         },
         {
-          "nombre": "particle-ai/particle-1:free",
-          "nombre_display": "Particle-1",
-          "descripcion": "Modelo de Particle AI con contexto de 1M tokens que acepta texto e imágenes.",
-          "tipo_acceso": "gratis",
-          "limite_peticiones_minuto": 20,
-          "limite_tokens_minuto": null,
-          "limite_peticiones_dia": 50,
-          "limite_tokens_dia": null,
-          "contexto_tokens": 1048576,
-          "modalidades": [
-            "texto",
-            "imagen"
-          ],
-          "documentacion": "https://openrouter.ai/particle-ai/particle-1:free",
-          "notas": null,
-          "licencia": null,
-          "parametros": null
-        },
-        {
           "nombre": "recursive/flint-v1.0:free",
           "nombre_display": "Flint",
           "descripcion": "Modelo de Recursive orientado a conversación y razonamiento, con contexto de 262K tokens.",
@@ -456,9 +437,28 @@ window.DIRECTORIO_DATOS = {
           "notas": "El modelo concreto puede variar en cada petición.",
           "licencia": "Varias",
           "parametros": null
+        },
+        {
+          "nombre": "scaledown/toolcall:free",
+          "nombre_display": "Toolcall",
+          "descripcion": "Modelo gratuito de Toolcall disponible a través de OpenRouter. Consulta su documentación para ver capacidades y límites.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": 20,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": 50,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 1000000,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://openrouter.ai/scaledown/toolcall:free",
+          "notas": "Añadido automáticamente. Límite gratuito de OpenRouter: 20 peticiones/minuto y 50/día (1.000/día con $10 o más en créditos).",
+          "licencia": null,
+          "parametros": null,
+          "origen": "automatico"
         }
       ],
-      "verificado": "2026-12-01",
+      "verificado": "2026-12-02",
       "actualizacion": "automatica"
     },
     {
@@ -1279,7 +1279,7 @@ window.DIRECTORIO_DATOS = {
       "sitio_web": "https://opencode.ai/",
       "documentacion": "https://opencode.ai/docs/console/models",
       "notas": "API compatible con OpenAI en https://opencode.ai/inference/openai/v1. Los modelos gratuitos solo se pueden usar desde OpenCode (sesión sin cuenta o cuenta de Console); otros clientes requieren modelos de pago u OpenCode Go. No hay un límite numérico publicado y muchos son gratuitos por tiempo limitado. Jev 1.13 Free (decisiones) también es gratuito, pero usa el endpoint System One y no es un modelo de chat.",
-      "verificado": "2026-12-01",
+      "verificado": "2026-12-02",
       "actualizacion": "automatica",
       "modelos": [
         {
@@ -1360,25 +1360,6 @@ window.DIRECTORIO_DATOS = {
           "notas": "Modelo stealth: los datos se conservan y se usan para mejorar el modelo.",
           "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
           "licencia": "Propietaria",
-          "parametros": null
-        },
-        {
-          "nombre": "beam-free",
-          "nombre_display": "Beam Free",
-          "descripcion": "Modelo de razonamiento de mezcla de expertos con 23B parámetros activos, orientado a código y flujos agénticos; contexto de 1M tokens.",
-          "tipo_acceso": "gratis",
-          "limite_peticiones_minuto": null,
-          "limite_tokens_minuto": null,
-          "limite_peticiones_dia": null,
-          "limite_tokens_dia": null,
-          "contexto_tokens": 1048576,
-          "modalidades": [
-            "texto"
-          ],
-          "documentacion": "https://opencode.ai/docs/console/models",
-          "notas": "Gratuito por tiempo limitado; retención de 30 días por seguridad y sin entrenamiento. No disponible en varios países.",
-          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
-          "licencia": "Pesos abiertos",
           "parametros": null
         },
         {
@@ -1483,6 +1464,11 @@ window.DIRECTORIO_DATOS = {
   ],
   "version": 2,
   "historial": [
+    {
+      "fecha": "2026-12-02T07:57:41Z",
+      "estado": "parcial",
+      "detalle": "OpenRouter: 11 modelos gratuitos verificados (1 añadidos, 1 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
+    },
     {
       "fecha": "2026-12-01T07:59:08Z",
       "estado": "parcial",
