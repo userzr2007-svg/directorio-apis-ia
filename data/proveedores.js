@@ -1,8 +1,8 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2026-12-02T07:57:41Z",
-  "ultimo_intento": "2026-12-02T07:57:41Z",
+  "ultima_actualizacion": "2026-12-03T08:00:02Z",
+  "ultimo_intento": "2026-12-03T08:00:02Z",
   "estado": "parcial",
-  "detalle_estado": "OpenRouter: 11 modelos gratuitos verificados (1 añadidos, 1 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
+  "detalle_estado": "OpenRouter: 13 modelos gratuitos verificados (3 añadidos, 1 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
     {
       "id": "google",
@@ -285,24 +285,6 @@ window.DIRECTORIO_DATOS = {
           "parametros": "1,7B"
         },
         {
-          "nombre": "recursive/flint-v1.0:free",
-          "nombre_display": "Flint",
-          "descripcion": "Modelo de Recursive orientado a conversación y razonamiento, con contexto de 262K tokens.",
-          "tipo_acceso": "gratis",
-          "limite_peticiones_minuto": 20,
-          "limite_tokens_minuto": null,
-          "limite_peticiones_dia": 50,
-          "limite_tokens_dia": null,
-          "contexto_tokens": 262144,
-          "modalidades": [
-            "texto"
-          ],
-          "documentacion": "https://openrouter.ai/recursive/flint-v1.0:free",
-          "notas": null,
-          "licencia": null,
-          "parametros": null
-        },
-        {
           "nombre": "nvidia/nemotron-3.5-super-vl:free",
           "nombre_display": "Nemotron 3.5 Super VL",
           "descripcion": "Modelo multimodal de NVIDIA que comprende texto, imágenes y vídeo con contexto de 1M tokens.",
@@ -456,9 +438,67 @@ window.DIRECTORIO_DATOS = {
           "licencia": null,
           "parametros": null,
           "origen": "automatico"
+        },
+        {
+          "nombre": "~recursive/flint-latest:free",
+          "nombre_display": "Flint Latest",
+          "descripcion": "Modelo gratuito de Flint Latest disponible a través de OpenRouter. Consulta su documentación para ver capacidades y límites.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": 20,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": 50,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 262144,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://openrouter.ai/~recursive/flint-latest:free",
+          "notas": "Añadido automáticamente. Límite gratuito de OpenRouter: 20 peticiones/minuto y 50/día (1.000/día con $10 o más en créditos).",
+          "licencia": null,
+          "parametros": null,
+          "origen": "automatico"
+        },
+        {
+          "nombre": "recursive/flint-v1.1:free",
+          "nombre_display": "Flint 1.1",
+          "descripcion": "Modelo gratuito de Flint 1.1 disponible a través de OpenRouter. Consulta su documentación para ver capacidades y límites.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": 20,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": 50,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 262144,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://openrouter.ai/recursive/flint-v1.1:free",
+          "notas": "Añadido automáticamente. Límite gratuito de OpenRouter: 20 peticiones/minuto y 50/día (1.000/día con $10 o más en créditos).",
+          "licencia": null,
+          "parametros": null,
+          "origen": "automatico"
+        },
+        {
+          "nombre": "particle-ai/particle-1:free",
+          "nombre_display": "Particle-1",
+          "descripcion": "Modelo gratuito de Particle-1 disponible a través de OpenRouter. Consulta su documentación para ver capacidades y límites.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": 20,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": 50,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 1048576,
+          "modalidades": [
+            "texto",
+            "imagen"
+          ],
+          "documentacion": "https://openrouter.ai/particle-ai/particle-1:free",
+          "notas": "Añadido automáticamente. Límite gratuito de OpenRouter: 20 peticiones/minuto y 50/día (1.000/día con $10 o más en créditos).",
+          "licencia": null,
+          "parametros": null,
+          "origen": "automatico"
         }
       ],
-      "verificado": "2026-12-02",
+      "verificado": "2026-12-03",
       "actualizacion": "automatica"
     },
     {
@@ -1279,7 +1319,7 @@ window.DIRECTORIO_DATOS = {
       "sitio_web": "https://opencode.ai/",
       "documentacion": "https://opencode.ai/docs/console/models",
       "notas": "API compatible con OpenAI en https://opencode.ai/inference/openai/v1. Los modelos gratuitos solo se pueden usar desde OpenCode (sesión sin cuenta o cuenta de Console); otros clientes requieren modelos de pago u OpenCode Go. No hay un límite numérico publicado y muchos son gratuitos por tiempo limitado. Jev 1.13 Free (decisiones) también es gratuito, pero usa el endpoint System One y no es un modelo de chat.",
-      "verificado": "2026-12-02",
+      "verificado": "2026-12-03",
       "actualizacion": "automatica",
       "modelos": [
         {
@@ -1464,6 +1504,11 @@ window.DIRECTORIO_DATOS = {
   ],
   "version": 2,
   "historial": [
+    {
+      "fecha": "2026-12-03T08:00:02Z",
+      "estado": "parcial",
+      "detalle": "OpenRouter: 13 modelos gratuitos verificados (3 añadidos, 1 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
+    },
     {
       "fecha": "2026-12-02T07:57:41Z",
       "estado": "parcial",
