@@ -1,8 +1,8 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2026-12-09T07:24:32Z",
-  "ultimo_intento": "2026-12-09T07:24:32Z",
+  "ultima_actualizacion": "2026-12-10T07:28:04Z",
+  "ultimo_intento": "2026-12-10T07:28:04Z",
   "estado": "parcial",
-  "detalle_estado": "OpenRouter: 13 modelos gratuitos verificados (1 añadidos, 1 retirados, 0 actualizados). OpenCode: 11 modelos gratuitos verificados (1 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
+  "detalle_estado": "OpenRouter: 12 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). OpenCode: 11 modelos gratuitos verificados (1 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
     {
       "id": "google",
@@ -460,26 +460,6 @@ window.DIRECTORIO_DATOS = {
           "origen": "automatico"
         },
         {
-          "nombre": "particle-ai/particle-1:free",
-          "nombre_display": "Particle-1",
-          "descripcion": "Modelo gratuito de Particle-1 disponible a través de OpenRouter. Consulta su documentación para ver capacidades y límites.",
-          "tipo_acceso": "gratis",
-          "limite_peticiones_minuto": 20,
-          "limite_tokens_minuto": null,
-          "limite_peticiones_dia": 50,
-          "limite_tokens_dia": null,
-          "contexto_tokens": 1048576,
-          "modalidades": [
-            "texto",
-            "imagen"
-          ],
-          "documentacion": "https://openrouter.ai/particle-ai/particle-1:free",
-          "notas": "Añadido automáticamente. Límite gratuito de OpenRouter: 20 peticiones/minuto y 50/día (1.000/día con $10 o más en créditos).",
-          "licencia": null,
-          "parametros": null,
-          "origen": "automatico"
-        },
-        {
           "nombre": "meta/muse-ember-1.1:free",
           "nombre_display": "Muse Ember 1.1",
           "descripcion": "Modelo gratuito de Muse Ember 1.1 disponible a través de OpenRouter. Consulta su documentación para ver capacidades y límites.",
@@ -503,7 +483,7 @@ window.DIRECTORIO_DATOS = {
           "origen": "automatico"
         }
       ],
-      "verificado": "2026-12-09",
+      "verificado": "2026-12-10",
       "actualizacion": "automatica"
     },
     {
@@ -1324,7 +1304,7 @@ window.DIRECTORIO_DATOS = {
       "sitio_web": "https://opencode.ai/",
       "documentacion": "https://opencode.ai/docs/console/models",
       "notas": "API compatible con OpenAI en https://opencode.ai/inference/openai/v1. Los modelos gratuitos solo se pueden usar desde OpenCode (sesión sin cuenta o cuenta de Console); otros clientes requieren modelos de pago u OpenCode Go. No hay un límite numérico publicado y muchos son gratuitos por tiempo limitado. Jev 1.13 Free (decisiones) también es gratuito, pero usa el endpoint System One y no es un modelo de chat.",
-      "verificado": "2026-12-09",
+      "verificado": "2026-12-10",
       "actualizacion": "automatica",
       "modelos": [
         {
@@ -1405,25 +1385,6 @@ window.DIRECTORIO_DATOS = {
           "notas": "Modelo stealth: los datos se conservan y se usan para mejorar el modelo.",
           "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
           "licencia": "Propietaria",
-          "parametros": null
-        },
-        {
-          "nombre": "flint-40b-free",
-          "nombre_display": "Flint 40B Free",
-          "descripcion": "Modelo abierto de mezcla de expertos con unos 2,5B parámetros activos de 40B, pensado para agentes de código y ejecución local.",
-          "tipo_acceso": "gratis",
-          "limite_peticiones_minuto": null,
-          "limite_tokens_minuto": null,
-          "limite_peticiones_dia": null,
-          "limite_tokens_dia": null,
-          "contexto_tokens": 262144,
-          "modalidades": [
-            "texto"
-          ],
-          "documentacion": "https://opencode.ai/docs/console/models",
-          "notas": "Gratuito por tiempo limitado; los datos pueden usarse para mejorar el modelo y se conservan 30 días.",
-          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
-          "licencia": "Pesos abiertos",
           "parametros": null
         },
         {
@@ -1548,12 +1509,37 @@ window.DIRECTORIO_DATOS = {
           "licencia": "Propietaria",
           "parametros": null,
           "origen": "automatico"
+        },
+        {
+          "nombre": "flint-v1.1-free",
+          "nombre_display": "Flint 1.1 Free",
+          "descripcion": "Modelo gratuito de Flint 1.1 Free disponible en OpenCode Console. Consulta su documentación para ver capacidades y límites.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 262144,
+          "modalidades": [
+            "texto"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Gratuito por tiempo limitado. Solo se puede usar desde OpenCode (sesión sin cuenta o cuenta de Console).",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Propietaria",
+          "parametros": null,
+          "origen": "automatico"
         }
       ]
     }
   ],
   "version": 2,
   "historial": [
+    {
+      "fecha": "2026-12-10T07:28:04Z",
+      "estado": "parcial",
+      "detalle": "OpenRouter: 12 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). OpenCode: 11 modelos gratuitos verificados (1 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
+    },
     {
       "fecha": "2026-12-09T07:24:32Z",
       "estado": "parcial",
