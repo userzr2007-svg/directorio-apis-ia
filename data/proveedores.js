@@ -1,8 +1,8 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2026-12-22T13:06:10Z",
-  "ultimo_intento": "2026-12-22T13:06:10Z",
+  "ultima_actualizacion": "2026-12-23T12:49:17Z",
+  "ultimo_intento": "2026-12-23T12:49:17Z",
   "estado": "parcial",
-  "detalle_estado": "OpenRouter: 17 modelos gratuitos verificados (1 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
+  "detalle_estado": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
     {
       "id": "google",
@@ -518,25 +518,6 @@ window.DIRECTORIO_DATOS = {
           "origen": "automatico"
         },
         {
-          "nombre": "scaledown/toolcall-fast:free",
-          "nombre_display": "Toolcall Fast",
-          "descripcion": "Modelo gratuito de Toolcall Fast disponible a través de OpenRouter. Consulta su documentación para ver capacidades y límites.",
-          "tipo_acceso": "gratis",
-          "limite_peticiones_minuto": 20,
-          "limite_tokens_minuto": null,
-          "limite_peticiones_dia": 50,
-          "limite_tokens_dia": null,
-          "contexto_tokens": 100000,
-          "modalidades": [
-            "texto"
-          ],
-          "documentacion": "https://openrouter.ai/scaledown/toolcall-fast:free",
-          "notas": "Añadido automáticamente. Límite gratuito de OpenRouter: 20 peticiones/minuto y 50/día (1.000/día con $10 o más en créditos).",
-          "licencia": null,
-          "parametros": null,
-          "origen": "automatico"
-        },
-        {
           "nombre": "prime-intellect/intellect-4:free",
           "nombre_display": "INTELLECT-4",
           "descripcion": "Modelo gratuito de INTELLECT-4 disponible a través de OpenRouter. Consulta su documentación para ver capacidades y límites.",
@@ -576,7 +557,7 @@ window.DIRECTORIO_DATOS = {
           "origen": "automatico"
         }
       ],
-      "verificado": "2026-12-22",
+      "verificado": "2026-12-23",
       "actualizacion": "automatica"
     },
     {
@@ -1397,7 +1378,7 @@ window.DIRECTORIO_DATOS = {
       "sitio_web": "https://opencode.ai/",
       "documentacion": "https://opencode.ai/docs/console/models",
       "notas": "API compatible con OpenAI en https://opencode.ai/inference/openai/v1. Los modelos gratuitos solo se pueden usar desde OpenCode (sesión sin cuenta o cuenta de Console); otros clientes requieren modelos de pago u OpenCode Go. No hay un límite numérico publicado y muchos son gratuitos por tiempo limitado. Jev 1.13 Free (decisiones) también es gratuito, pero usa el endpoint System One y no es un modelo de chat.",
-      "verificado": "2026-12-22",
+      "verificado": "2026-12-23",
       "actualizacion": "automatica",
       "modelos": [
         {
@@ -1610,6 +1591,11 @@ window.DIRECTORIO_DATOS = {
   "version": 2,
   "historial": [
     {
+      "fecha": "2026-12-23T12:49:17Z",
+      "estado": "parcial",
+      "detalle": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
+    },
+    {
       "fecha": "2026-12-22T13:06:10Z",
       "estado": "parcial",
       "detalle": "OpenRouter: 17 modelos gratuitos verificados (1 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
@@ -1753,11 +1739,6 @@ window.DIRECTORIO_DATOS = {
       "fecha": "2026-11-26T06:50:58Z",
       "estado": "parcial",
       "detalle": "OpenRouter: 12 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
-    },
-    {
-      "fecha": "2026-11-25T06:52:10Z",
-      "estado": "parcial",
-      "detalle": "OpenRouter: 12 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
     }
   ]
 };
