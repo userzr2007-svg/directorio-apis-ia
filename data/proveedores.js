@@ -1,8 +1,8 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2026-12-23T12:49:17Z",
-  "ultimo_intento": "2026-12-23T12:49:17Z",
+  "ultima_actualizacion": "2026-12-24T12:54:13Z",
+  "ultimo_intento": "2026-12-24T12:54:13Z",
   "estado": "parcial",
-  "detalle_estado": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
+  "detalle_estado": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
     {
       "id": "google",
@@ -557,7 +557,7 @@ window.DIRECTORIO_DATOS = {
           "origen": "automatico"
         }
       ],
-      "verificado": "2026-12-23",
+      "verificado": "2026-12-24",
       "actualizacion": "automatica"
     },
     {
@@ -1378,7 +1378,7 @@ window.DIRECTORIO_DATOS = {
       "sitio_web": "https://opencode.ai/",
       "documentacion": "https://opencode.ai/docs/console/models",
       "notas": "API compatible con OpenAI en https://opencode.ai/inference/openai/v1. Los modelos gratuitos solo se pueden usar desde OpenCode (sesión sin cuenta o cuenta de Console); otros clientes requieren modelos de pago u OpenCode Go. No hay un límite numérico publicado y muchos son gratuitos por tiempo limitado. Jev 1.13 Free (decisiones) también es gratuito, pero usa el endpoint System One y no es un modelo de chat.",
-      "verificado": "2026-12-23",
+      "verificado": "2026-12-24",
       "actualizacion": "automatica",
       "modelos": [
         {
@@ -1521,28 +1521,6 @@ window.DIRECTORIO_DATOS = {
           "parametros": null
         },
         {
-          "nombre": "subq-savant-1.4-free",
-          "nombre_display": "SubQ Savant 1.4 Free",
-          "descripcion": "Modelo gratuito de SubQ Savant 1.4 Free disponible en OpenCode Console. Consulta su documentación para ver capacidades y límites.",
-          "tipo_acceso": "gratis",
-          "limite_peticiones_minuto": null,
-          "limite_tokens_minuto": null,
-          "limite_peticiones_dia": null,
-          "limite_tokens_dia": null,
-          "contexto_tokens": 4194304,
-          "modalidades": [
-            "texto",
-            "imagen",
-            "pdf"
-          ],
-          "documentacion": "https://opencode.ai/docs/console/models",
-          "notas": "Gratuito por tiempo limitado. Solo se puede usar desde OpenCode (sesión sin cuenta o cuenta de Console).",
-          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
-          "licencia": "Propietaria",
-          "parametros": null,
-          "origen": "automatico"
-        },
-        {
           "nombre": "muse-ember-1.1-free",
           "nombre_display": "Muse Ember 1.1 Free",
           "descripcion": "Modelo gratuito de Muse Ember 1.1 Free disponible en OpenCode Console. Consulta su documentación para ver capacidades y límites.",
@@ -1590,6 +1568,11 @@ window.DIRECTORIO_DATOS = {
   ],
   "version": 2,
   "historial": [
+    {
+      "fecha": "2026-12-24T12:54:13Z",
+      "estado": "parcial",
+      "detalle": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
+    },
     {
       "fecha": "2026-12-23T12:49:17Z",
       "estado": "parcial",
@@ -1734,11 +1717,6 @@ window.DIRECTORIO_DATOS = {
       "fecha": "2026-11-26T00:00:00Z",
       "estado": "parcial",
       "detalle": "Kilo Gateway añadido manualmente con 13 modelos gratuitos verificados el 2026-11-26."
-    },
-    {
-      "fecha": "2026-11-26T06:50:58Z",
-      "estado": "parcial",
-      "detalle": "OpenRouter: 12 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
     }
   ]
 };
