@@ -1,8 +1,8 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2026-12-30T13:18:01Z",
-  "ultimo_intento": "2026-12-30T13:18:01Z",
+  "ultima_actualizacion": "2026-12-31T13:37:09Z",
+  "ultimo_intento": "2026-12-31T13:37:09Z",
   "estado": "parcial",
-  "detalle_estado": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
+  "detalle_estado": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (1 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
     {
       "id": "google",
@@ -557,7 +557,7 @@ window.DIRECTORIO_DATOS = {
           "origen": "automatico"
         }
       ],
-      "verificado": "2026-12-30",
+      "verificado": "2026-12-31",
       "actualizacion": "automatica"
     },
     {
@@ -1378,7 +1378,7 @@ window.DIRECTORIO_DATOS = {
       "sitio_web": "https://opencode.ai/",
       "documentacion": "https://opencode.ai/docs/console/models",
       "notas": "API compatible con OpenAI en https://opencode.ai/inference/openai/v1. Los modelos gratuitos solo se pueden usar desde OpenCode (sesión sin cuenta o cuenta de Console); otros clientes requieren modelos de pago u OpenCode Go. No hay un límite numérico publicado y muchos son gratuitos por tiempo limitado. Jev 1.13 Free (decisiones) también es gratuito, pero usa el endpoint System One y no es un modelo de chat.",
-      "verificado": "2026-12-30",
+      "verificado": "2026-12-31",
       "actualizacion": "automatica",
       "modelos": [
         {
@@ -1561,12 +1561,38 @@ window.DIRECTORIO_DATOS = {
           "licencia": "Propietaria",
           "parametros": null,
           "origen": "automatico"
+        },
+        {
+          "nombre": "crux-alpha-free",
+          "nombre_display": "Crux-Alpha Free",
+          "descripcion": "Modelo gratuito de Crux-Alpha Free disponible en OpenCode Console. Consulta su documentación para ver capacidades y límites.",
+          "tipo_acceso": "gratis",
+          "limite_peticiones_minuto": null,
+          "limite_tokens_minuto": null,
+          "limite_peticiones_dia": null,
+          "limite_tokens_dia": null,
+          "contexto_tokens": 1048576,
+          "modalidades": [
+            "texto",
+            "imagen"
+          ],
+          "documentacion": "https://opencode.ai/docs/console/models",
+          "notas": "Gratuito por tiempo limitado. Solo se puede usar desde OpenCode (sesión sin cuenta o cuenta de Console).",
+          "limite_extra": "Sin límite numérico publicado · solo desde OpenCode.",
+          "licencia": "Propietaria",
+          "parametros": null,
+          "origen": "automatico"
         }
       ]
     }
   ],
   "version": 2,
   "historial": [
+    {
+      "fecha": "2026-12-31T13:37:09Z",
+      "estado": "parcial",
+      "detalle": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (1 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
+    },
     {
       "fecha": "2026-12-30T13:18:01Z",
       "estado": "parcial",
@@ -1711,11 +1737,6 @@ window.DIRECTORIO_DATOS = {
       "fecha": "2026-12-02T07:57:41Z",
       "estado": "parcial",
       "detalle": "OpenRouter: 11 modelos gratuitos verificados (1 añadidos, 1 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 1 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
-    },
-    {
-      "fecha": "2026-12-01T07:59:08Z",
-      "estado": "parcial",
-      "detalle": "OpenRouter: 11 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
     }
   ]
 };
