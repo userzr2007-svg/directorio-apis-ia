@@ -1,6 +1,6 @@
 window.DIRECTORIO_DATOS = {
-  "ultima_actualizacion": "2027-01-01T14:04:55Z",
-  "ultimo_intento": "2027-01-01T14:04:55Z",
+  "ultima_actualizacion": "2027-01-02T12:44:28Z",
+  "ultimo_intento": "2027-01-02T12:44:28Z",
   "estado": "parcial",
   "detalle_estado": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados.",
   "proveedores": [
@@ -557,7 +557,7 @@ window.DIRECTORIO_DATOS = {
           "origen": "automatico"
         }
       ],
-      "verificado": "2027-01-01",
+      "verificado": "2027-01-02",
       "actualizacion": "automatica"
     },
     {
@@ -1378,7 +1378,7 @@ window.DIRECTORIO_DATOS = {
       "sitio_web": "https://opencode.ai/",
       "documentacion": "https://opencode.ai/docs/console/models",
       "notas": "API compatible con OpenAI en https://opencode.ai/inference/openai/v1. Los modelos gratuitos solo se pueden usar desde OpenCode (sesión sin cuenta o cuenta de Console); otros clientes requieren modelos de pago u OpenCode Go. No hay un límite numérico publicado y muchos son gratuitos por tiempo limitado. Jev 1.13 Free (decisiones) también es gratuito, pero usa el endpoint System One y no es un modelo de chat.",
-      "verificado": "2027-01-01",
+      "verificado": "2027-01-02",
       "actualizacion": "automatica",
       "modelos": [
         {
@@ -1589,6 +1589,11 @@ window.DIRECTORIO_DATOS = {
   "version": 2,
   "historial": [
     {
+      "fecha": "2027-01-02T12:44:28Z",
+      "estado": "parcial",
+      "detalle": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
+    },
+    {
       "fecha": "2027-01-01T14:04:55Z",
       "estado": "parcial",
       "detalle": "OpenRouter: 16 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 10 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
@@ -1732,11 +1737,6 @@ window.DIRECTORIO_DATOS = {
       "fecha": "2026-12-04T06:52:58Z",
       "estado": "parcial",
       "detalle": "OpenRouter: 13 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
-    },
-    {
-      "fecha": "2026-12-03T08:00:02Z",
-      "estado": "parcial",
-      "detalle": "OpenRouter: 13 modelos gratuitos verificados (3 añadidos, 1 retirados, 0 actualizados). OpenCode: 9 modelos gratuitos verificados (0 añadidos, 0 retirados, 0 actualizados). Google: sin API key (GOOGLE_API_KEY); datos conservados."
     }
   ]
 };
